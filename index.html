@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px 16px; background: #f4f4f4; }
+    h3 { text-align: center; font-size: 24px; margin: 0 0 16px; }
+    .formbox {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      background: white;
+    }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, button {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button { margin-top: 20px; border: 0; border-radius: 6px; color: white; background: #0063b1; cursor: pointer; }
+    button:hover { background: #0b3c6f; }
+  </style>
+</head>
+<body>
+  <h3>User Form</h3>
+  <form class="formbox" onsubmit="return validateForm()">
+    <label for="name">Name</label>
+    <input type="text" id="name" autocomplete="name">
+
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+
+    <label for="address">Address</label>
+    <input type="text" id="address" autocomplete="street-address">
+
+    <label for="email">Email ID</label>
+    <input type="text" id="email" autocomplete="email">
+
+    <label for="phone">Phone number</label>
+    <input type="text" id="phone" inputmode="numeric" autocomplete="tel">
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // Show the message, move the cursor to the wrong field and stop the submit
+    function showError(id, message) {
+      alert(message);
+      document.getElementById(id).focus();
+      return false;
+    }
+
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let gender = document.getElementById("gender").value;
+      let address = document.getElementById("address").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+
+      // Name: must start with a letter, then letters, spaces, dots, ' or -
+      if (name == "") return showError("name", "Enter your name!");
+      if (!/^\p{L}[\p{L}\p{M} .'-]*$/u.test(name)) return showError("name", "Name can contain letters only!");
+
+      if (gender == "") return showError("gender", "Select your gender!");
+      if (address == "") return showError("address", "Enter your address!");
+
+      // Email: text @ text . text, with no spaces
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("email", "Enter a valid email ID!");
+
+      // Phone: exactly 10 digits
+      if (!/^[0-9]{10}$/.test(phone)) return showError("phone", "Phone number must be 10 digits!");
+
+      alert("Form submitted successfully!");
+      document.querySelector("form").reset();
+      return false; // there is no server to send the data to, so stay on this page
+    }
+  </script>
+</body>
+</html>
